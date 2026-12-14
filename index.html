@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LectureAdaptative — Édition Parisienne • Diagnostic Adaptatif de Lecture</title>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+
+</head>
+<body>
+
+  <!-- 3px French Tricolor Ribbon -->
+  <div class="tricolor-bar"></div>
+
+  <!-- STICKY GLASSMORPHIC HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-monogram">LA</div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">LectureAdaptative</h1>
+            <span class="brand-edition">Édition Paris</span>
+          </div>
+          <p class="brand-subtitle">Diagnostic Adaptatif de Lecture Fine • 36 Textes Inédits</p>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Bar (Active Quiz Only) -->
+      <div id="headerTelemetry" class="telemetry-bar hidden">
+        <div class="progress-block">
+          <div class="progress-labels">
+            <span id="headerPassageLabel" class="progress-passage-lbl">Texte 1 sur 7</span>
+            <span id="headerQuestionLabel" class="progress-q-lbl">Q 1 / 35</span>
+          </div>
+          <div id="segmentedProgressContainer" class="segmented-track"></div>
+        </div>
+
+        <div class="telemetry-pills">
+          <div class="pill-badge pill-cobalt">
+            <span class="pill-dot"></span>
+            <span id="headerLevelBadge">Niv. 3 • B1</span>
+          </div>
+          <div class="pill-badge pill-mono" title="Indice Lexile Adaptatif">
+            <span style="color:#64748B;font-size:10px;">LEXILE</span>
+            <span id="headerScoreBadge" style="color:#1E40AF;">460L</span>
+          </div>
+          <div class="pill-badge pill-amber" title="Série de bonnes réponses">
+            <span>✦</span>
+            <span id="headerStreakCount">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="headerActions" class="hidden">
+        <button type="button" onclick="openQuitModal()" class="btn-quit">Quitter</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="main-wrap">
+
+    <!-- ==================== 1. SETUP & CONFIGURATION SCREEN ==================== -->
+    <section id="setupScreen" class="setup-container">
+      <div class="setup-hero">
+        <div class="hero-content">
+          <div class="hero-kicker">
+            <span class="hero-kicker-dot"></span>
+            <span>Algorithme Adaptatif • Style i-Ready • Niveaux A1 à C1</span>
+          </div>
+          <h2 class="hero-title">L'art de la lecture fine en français.</h2>
+          <p class="hero-desc">
+            Un nouveau texte authentique tous les <strong>5 questions</strong>. La difficulté s'ajuste en temps réel à vos résultats, et notre mémoire anti-répétition garantit que <strong>vous ne relisez jamais les mêmes textes</strong> d'une session à l'autre.
+          </p>
+        </div>
+
+        <!-- Explicit Width/Height Parisian Bookshop SVG Emblem -->
+        <div class="hero-emblem">
+          <svg width="152" height="152" viewBox="0 0 164 164" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="82" cy="82" r="78" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+            <circle cx="82" cy="82" r="68" stroke="#D97706" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M40 56C54 52 70 55 82 63C94 55 110 52 124 56V110C110 106 94 109 82 117C70 109 54 106 40 110V56Z" fill="#FAF8F5" stroke="#CBD5E1" stroke-width="1.5"/>
+            <path d="M82 63V117" stroke="#94A3B8" stroke-width="1.5"/>
+            <line x1="48" y1="68" x2="73" y2="71" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="48" y1="77" x2="73" y2="80" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="48" y1="85" x2="70" y2="88" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="48" y1="93" x2="73" y2="96" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+            <line x1="91" y1="71" x2="116" y2="68" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="91" y1="80" x2="116" y2="77" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="91" y1="88" x2="112" y2="85" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="91" y1="96" x2="116" y2="93" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M82 32L84.5 39.5L92 42L84.5 44.5L82 52L79.5 44.5L72 42L79.5 39.5L82 32Z" fill="#F59E0B"/>
+            <text x="82" y="136" text-anchor="middle" fill="#E2E8F0" font-family="Georgia, serif" font-size="10" font-weight="700" letter-spacing="2">A1 • C1</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- How Adaptive Scoring Works -->
+      <div class="engine-strip">
+        <div class="engine-rule">
+          <span class="rule-badge rule-up">4–5/5</span>
+          <span><strong>Progression :</strong> Vous montez d'un palier CEFR et votre score Lexile bondit.</span>
+        </div>
+        <div class="engine-rule">
+          <span class="rule-badge rule-stay">3/5</span>
+          <span><strong>Consolidation :</strong> Maintien sur un nouveau texte inédit au même palier.</span>
+        </div>
+        <div class="engine-rule">
+          <span class="rule-badge rule-down">0–2/5</span>
+          <span><strong>Ajustement :</strong> Palier plus accessible pour rebâtir la confiance.</span>
+        </div>
+      </div>
+
+      <div class="setup-body">
+        <!-- Anti-Repeat Memory Status Banner -->
+        <div class="bank-status-bar">
+          <div class="bank-status-info">
+            <span class="bank-count-pill" id="unseenBankBadge">36 / 36 inédits</span>
+            <span id="unseenBankText">Chaque session sélectionne des textes jamais lus et mélange l'ordre des questions et des choix.</span>
+          </div>
+          <button type="button" onclick="resetSeenHistory()" class="btn-reset-history" id="resetHistoryBtn">
+            Réinitialiser l'historique
+          </button>
+        </div>
+
+        <!-- Step 1: Diagnostic Length -->
+        <div>
+          <div class="section-head">
+            <h3 class="section-title">1. Longueur du diagnostic</h3>
+            <span class="section-hint">5 questions de lecture fine par texte</span>
+          </div>
+          <div class="grid-4" id="lengthSelector">
+            <button type="button" data-blocks="6" onclick="selectLength(6)" class="choice-card">
+              <div class="choice-card-top">
+                <span class="choice-card-name">Express</span>
+                <span class="choice-card-tag">~15m</span>
+              </div>
+              <p class="choice-card-desc"><strong>30 questions</strong> • 6 textes</p>
+            </button>
+
+            <button type="button" data-blocks="7" onclick="selectLength(7)" class="choice-card selected">
+              <span class="choice-badge-top">Standard</span>
+              <div class="choice-card-top">
+                <span class="choice-card-name">Équilibré</span>
+                <span class="choice-card-tag">~20m</span>
+              </div>
+              <p class="choice-card-desc"><strong>35 questions</strong> • 7 textes</p>
+            </button>
+
+            <button type="button" data-blocks="9" onclick="selectLength(9)" class="choice-card">
+              <div class="choice-card-top">
+                <span class="choice-card-name">Approfondi</span>
+                <span class="choice-card-tag">~25m</span>
+              </div>
+              <p class="choice-card-desc"><strong>45 questions</strong> • 9 textes</p>
+            </button>
+
+            <button type="button" data-blocks="12" onclick="selectLength(12)" class="choice-card">
+              <div class="choice-card-top">
+                <span class="choice-card-name">Intégral</span>
+                <span class="choice-card-tag">~35m</span>
+              </div>
+              <p class="choice-card-desc"><strong>60 questions</strong> • 12 textes</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Starting Calibration Level -->
+        <div>
+          <div class="section-head">
+            <h3 class="section-title">2. Point de départ du calibrage</h3>
+            <span class="section-hint">L'algorithme s'ajuste dès le 1er texte</span>
+          </div>
+          <div class="grid-3" id="startLevelSelector">
+            <button type="button" data-level="2" onclick="selectStartLevel(2)" class="choice-card">
+              <div class="choice-card-top">
+                <span class="choice-card-name">Débutant+ (French 1–2)</span>
+                <span class="choice-card-tag">Niv. 2</span>
+              </div>
+              <p class="choice-card-desc">Démarre au palier <strong>A2</strong>. Idéal pour consolider le présent et le passé composé.</p>
+            </button>
+
+            <button type="button" data-level="3" onclick="selectStartLevel(3)" class="choice-card selected">
+              <div class="choice-card-top">
+                <span class="choice-card-name">Calibrage Auto (French 2–3)</span>
+                <span class="choice-card-tag">Niv. 3</span>
+              </div>
+              <p class="choice-card-desc">Démarre au palier <strong>B1</strong> central pour converger rapidement vers votre niveau réel.</p>
+            </button>
+
+            <button type="button" data-level="4" onclick="selectStartLevel(4)" class="choice-card">
+              <div class="choice-card-top">
+                <span class="choice-card-name">Avancé (French 3–AP)</span>
+                <span class="choice-card-tag">Niv. 4</span>
+              </div>
+              <p class="choice-card-desc">Démarre au palier <strong>B1+/B2</strong> avec des textes littéraires et analytiques nuancés.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Contextual Vocabulary Drawer Switch -->
+        <div class="toggle-box">
+          <div>
+            <h4 class="toggle-box-title">
+              <span>📖</span>
+              <span>Carnet de vocabulaire contextuel (Niveaux 1 à 4)</span>
+            </h4>
+            <p class="toggle-box-desc">
+              Permet d'ouvrir un lexique d'appoint sans dévoiler les réponses. Automatiquement désactivé aux niveaux B2/C1.
+            </p>
+          </div>
+          <label class="switch" aria-label="Activer le carnet de vocabulaire">
+            <input type="checkbox" id="toggleGlossaryOption" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Footer CTA -->
+        <div class="setup-footer">
+          <div class="feature-checklist">
+            <span class="status-dot-green"></span>
+            <span>Audio français (TTS) • Raccourcis clavier (A–D, Entrée) • Certificat imprimable</span>
+          </div>
+          <button type="button" onclick="startDiagnostic()" class="btn-primary-cta">
+            <span>Lancer l'évaluation</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. INTER-BLOCK ADAPTIVE TRANSITION CARD ==================== -->
+    <section id="transitionScreen" class="transition-wrap hidden">
+      <div id="transitionIcon" class="trans-icon-box">🚀</div>
+      <div id="transitionBadge" class="trans-badge trans-badge-up">Niveau Supérieur</div>
+      <h2 id="transitionTitle" class="trans-title">Excellent travail sur le texte précédent !</h2>
+      <p id="transitionDesc" class="trans-desc">
+        L'algorithme adapte la difficulté pour le prochain passage.
+      </p>
+
+      <div class="trans-metrics">
+        <div class="trans-metric-item">
+          <div class="trans-metric-lbl">Score du texte</div>
+          <div id="transBlockScore" class="trans-metric-val">5 / 5</div>
+        </div>
+        <div class="trans-metric-item">
+          <div class="trans-metric-lbl">Nouveau Palier</div>
+          <div id="transNewLevel" class="trans-metric-val" style="color:#1D4ED8;">Niv. 4 • B1+</div>
+        </div>
+        <div class="trans-metric-item">
+          <div class="trans-metric-lbl">Score Lexile</div>
+          <div id="transNewLexile" class="trans-metric-val" style="color:#D97706;">580L</div>
+        </div>
+      </div>
+
+      <button type="button" onclick="proceedToNextBlock()" class="btn-primary-cta" style="margin:0 auto;">
+        <span>Ouvrir le texte suivant</span>
+        <span>→</span>
+      </button>
+    </section>
+
+    <!-- ==================== 3. SPLIT-SCREEN WORKSPACE ==================== -->
+    <section id="quizWorkspace" class="workspace-grid hidden">
+      <!-- LEFT PANE: PASSAGE READER -->
+      <article class="reader-card">
+        <div class="reader-header">
+          <div class="reader-meta-row">
+            <div class="reader-tags">
+              <span class="tag-dark">La Lecture</span>
+              <span id="passageTierTag" class="tag-tier">Niv. 3 • B1</span>
+              <span id="passageGenreTag" class="tag-genre">Récit culturel</span>
+            </div>
+
+            <div class="font-controls" title="Taille de police du texte">
+              <button type="button" id="fontBtn-sm" onclick="setPassageFontSize('sm')" class="font-btn">A-</button>
+              <button type="button" id="fontBtn-md" onclick="setPassageFontSize('md')" class="font-btn active">A</button>
+              <button type="button" id="fontBtn-lg" onclick="setPassageFontSize('lg')" class="font-btn">A+</button>
+            </div>
+          </div>
+
+          <div class="reader-title-row">
+            <h2 id="passageTitle" class="reader-title">Titre du texte</h2>
+
+            <div class="reader-tools">
+              <div id="ttsControlGroup" class="tts-group">
+                <button type="button" id="ttsPlayBtn" onclick="togglePassageAudio()" class="tool-btn">
+                  <span id="ttsIcon">🔊</span>
+                  <span id="ttsLabel">Écouter</span>
+                </button>
+                <button type="button" id="ttsSpeedBtn" onclick="cycleSpeechRate()" class="tool-btn tool-btn-speed" title="Vitesse de lecture">
+                  1.0x
+                </button>
+              </div>
+
+              <button type="button" id="glossaryToggleBtn" onclick="toggleGlossaryDrawer()" class="btn-glossary">
+                <span>📖</span>
+                <span>Lexique</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Vocabulary Drawer -->
+        <div id="glossaryDrawer" class="glossary-drawer hidden">
+          <div class="glossary-head">
+            <span>Carnet de vocabulaire clé :</span>
+            <button type="button" onclick="toggleGlossaryDrawer()" class="glossary-close">✕</button>
+          </div>
+          <div id="glossaryContent" class="glossary-grid"></div>
+        </div>
+
+        <!-- Passage Sentences -->
+        <div id="passageBody" class="passage-body font-md"></div>
+
+        <!-- Evidence Highlight Footer -->
+        <div id="evidenceFooter" class="evidence-banner hidden">
+          <span>🔍 Preuve textuelle surlignée en or dans le passage.</span>
+          <button type="button" onclick="clearHighlights()" class="btn-clear-hl">Effacer</button>
+        </div>
+      </article>
+
+      <!-- RIGHT PANE: QUESTION CONSOLE -->
+      <section class="question-card" id="questionCard">
+        <div class="q-header-row">
+          <div class="q-badge-group">
+            <span class="tag-analysis">L'Analyse</span>
+            <span id="questionProgressPill" class="q-counter-text">Question 1 sur 5</span>
+          </div>
+          <span id="questionSkillTag" class="q-skill-pill">Compétence : Détails précis</span>
+        </div>
+
+        <h3 id="questionPrompt" class="q-prompt">Chargement de la question...</h3>
+        <p id="questionEnglishHint" class="q-english-hint hidden"></p>
+
+        <div id="optionsContainer" class="options-list"></div>
+
+        <!-- Feedback & Textual Evidence Box -->
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div class="fb-top-row">
+            <span id="feedbackHeader" class="fb-status"></span>
+            <button type="button" onclick="highlightEvidence()" class="btn-proof">
+              <span>🔍</span>
+              <span>Surligner la preuve dans le texte</span>
+            </button>
+          </div>
+          <p id="feedbackExplanation" class="fb-explanation"></p>
+        </div>
+
+        <!-- Footer Controls -->
+        <div class="q-footer">
+          <div class="kbd-hints">
+            <kbd>A–D</kbd>
+            <span>choisir</span>
+            <span>•</span>
+            <kbd>Entrée</kbd>
+            <span>valider</span>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-left:auto;">
+            <button type="button" id="submitAnswerBtn" onclick="submitAnswer()" disabled class="btn-submit">
+              Valider ma réponse
+            </button>
+            <button type="button" id="nextQuestionBtn" onclick="handleNextStep()" class="btn-next hidden">
+              <span id="nextBtnLabel">Question suivante</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 4. END-OF-DIAGNOSTIC CERTIFICATE & REPORT ==================== -->
+    <section id="reportScreen" class="report-container hidden">
+      <div class="cert-card">
+        <div class="tricolor-bar"></div>
+
+        <div class="cert-banner">
+          <div>
+            <div class="cert-pill">
+              <span>🏆</span>
+              <span>Certificat Officiel • LectureAdaptative</span>
+            </div>
+            <h2 class="cert-title" id="reportPlacementTitle">Niv. 4 • B1+ — French 3 Solide</h2>
+            <p class="cert-desc" id="reportPlacementSummary">
+              Vous comprenez avec précision des récits nuancés et les relations logiques complexes.
+            </p>
+            <p class="cert-date" id="reportDateStamp">Délivré aujourd'hui</p>
+          </div>
+
+          <div class="cert-score-box">
+            <div>
+              <div class="cert-stat-lbl">Score Lexile</div>
+              <div class="cert-stat-val-gold" id="reportFinalLexile">580L</div>
+            </div>
+            <div class="cert-divider"></div>
+            <div>
+              <div class="cert-stat-lbl">Précision</div>
+              <div class="cert-stat-val-green" id="reportOverallAccuracy">82%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="panel-box">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">Courbe de Calibrage Adaptatif</h3>
+                <p class="panel-sub">Évolution du palier CEFR par bloc de 5 questions</p>
+              </div>
+              <span class="tag-tier">Niv. 1 → 6</span>
+            </div>
+            <div id="adaptiveChartContainer" class="chart-box"></div>
+          </div>
+
+          <div class="panel-box">
+            <h3 class="panel-title">Profil de Lecture Fine</h3>
+            <p class="panel-sub">Maîtrise selon les 4 axes de compréhension</p>
+            <div id="skillBreakdownContainer" class="skill-list"></div>
+            <div id="reportStudyTip" class="study-tip-box"></div>
+          </div>
+        </div>
+
+        <div id="reportActionsBar" class="cert-footer-bar">
+          <span style="font-size:12.5px;color:#475569;font-weight:500;">
+            Les textes complétés ont été enregistrés pour vous proposer des textes inédits la prochaine fois.
+          </span>
+          <div class="cert-actions">
+            <button type="button" onclick="window.print()" class="btn-secondary">
+              <span>🖨️</span>
+              <span>Imprimer / PDF</span>
+            </button>
+            <button type="button" onclick="resetToSetup()" class="btn-submit">
+              Nouveau diagnostic (textes inédits) →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Missed Questions Review -->
+      <div id="missedSection" class="missed-card">
+        <h3 class="panel-title" style="font-size:20px;">Carnet de révision des erreurs</h3>
+        <p class="panel-sub">Relisez les preuves textuelles des questions manquées pour affiner votre lecture.</p>
+        <div id="missedQuestionsList" class="missed-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Quit Confirmation Modal -->
+  <div id="quitModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 class="panel-title" style="font-size:19px;margin-bottom:8px;">Interrompre le diagnostic ?</h3>
+      <p style="margin:0;font-size:14px;color:#475569;line-height:1.55;">
+        Votre progression de la session en cours sera réinitialisée, mais les textes déjà lus resteront mémorisés pour éviter toute répétition.
+      </p>
+      <div class="modal-actions">
+        <button type="button" onclick="closeQuitModal()" class="btn-secondary">Continuer</button>
+        <button type="button" onclick="confirmQuit()" class="btn-danger">Quitter le test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ENGINE & 36-PASSAGE LIBRARY ==================== -->
+  <script src="./assets/js/app.js" defer></script>
+
+</body>
+</html>
